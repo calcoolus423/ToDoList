@@ -1,0 +1,245 @@
+{
+    "to_do_list": [
+        {
+            "name": "GIS Class Product",
+            "description": "Do the Class Product you missed on 11/17",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 23,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 17,
+                "month": 11,
+                "year": 2026,
+                "hour": 8,
+                "minute": 30
+            },
+            "importance": 1,
+            "bias": 2,
+            "prereqs": [],
+            "progress": 0,
+            "key": "f87c1a567b88a6e55"
+        },
+        {
+            "name": "Corti Paper",
+            "description": "Bitch, finish this paper!!\nRead this paper for meetings with Emishaw",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 23,
+                "month": 10,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0.94,
+            "key": "2be1b41e26a1c6b0"
+        },
+        {
+            "name": "Maestrelli Paper",
+            "description": "Read for meeting with Dr. Emishaw\nCaldera collapse and tectonics along the Main Ethiopian Rift",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 2,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
+            "progress": 0,
+            "key": "347b4cd9af55f482"
+        },
+        {
+            "name": "Acocella Paper",
+            "description": "Read for meeting with Dr. Emishaw\nUnderstanding caldera structure and development\nSit down with a cup of coffee and think like a mathematician",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 2,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
+            "progress": 0,
+            "key": "78842f586c0db780"
+        },
+        {
+            "name": "Acocella et al. Paper",
+            "description": "Read for meeting with Dr. Emishaw\nElliptic calderas in the Ethiopian Rift\nSit down with a cup of coffee and think like a mathematician",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 3,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
+            "progress": 0,
+            "key": "7352df302cbcd09f"
+        },
+        {
+            "name": "Thesis Proposal",
+            "description": "Finish writing your thesis proposal to submit it in the final week",
+            "due_date": {
+                "day": 27,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 16,
+                "month": 11,
+                "year": 2026,
+                "hour": 12,
+                "minute": 31
+            },
+            "importance": 3,
+            "bias": 2,
+            "prereqs": [
+                "2be1b41e26a1c6b0",
+                "347b4cd9af55f482",
+                "78842f586c0db780",
+                "7352df302cbcd09f"
+            ],
+            "progress": 0,
+            "key": "f9312191f6882503e"
+        },
+        {
+            "name": "GIS Assignment",
+            "description": "Finish Assignment 14.\\nWait for the temperature data to be emailed to you.",
+            "due_date": {
+                "day": 25,
+                "month": 11,
+                "year": 2026,
+                "hour": 23,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 8,
+                "minute": 30
+            },
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0,
+            "key": "ff434ecb3e383f6bf"
+        },
+        {
+            "name": "Anthropocene Paper",
+            "description": "Write a position paper about the Anthropocene for Seminar",
+            "due_date": {
+                "day": 4,
+                "month": 12,
+                "year": 2026,
+                "hour": 23,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 9,
+                "month": 11,
+                "year": 2026,
+                "hour": 12,
+                "minute": 24
+            },
+            "importance": 3,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0.025,
+            "key": "ffd4a5495c0b5268f"
+        },
+        {
+            "name": "Sed/Strat Lab",
+            "description": "Draw the structures",
+            "due_date": {
+                "day": 2,
+                "month": 12,
+                "year": 2026,
+                "hour": 14,
+                "minute": 50
+            },
+            "asgn_date": {
+                "day": 18,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 19
+            },
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0.22222222,
+            "key": "fb7a4a11285ab96d0"
+        },
+        {
+            "name": "FAFSA",
+            "description": "Do your fucking FAFSA",
+            "due_date": {
+                "day": 20,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 20,
+                "month": 10,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 3,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0.9999,
+            "key": "766564154c837ef1"
+        }
+    ]
+}
