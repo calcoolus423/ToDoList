@@ -13,7 +13,7 @@ def get_datetime_due_date():
 
     # ask the user for the due date and store the data in a list
     month, day, year = [int(_) for _ in input(
-        "What day is the event due? (mm/dd/yyy)\n").split("/")]
+        "What day is the event due? (mm/dd/yyyy)\n").split("/")]
 
     ans = ''
 
@@ -53,7 +53,7 @@ def get_datetime_asgn_date():
             
             # ask the user for the due date and store the data in a list
             month, day, year = [int(_) for _ in input(
-                "When was the event assigned? (mm/dd/yyy)\n").split("/")]
+                "When was the event assigned? (mm/dd/yyyy)\n").split("/")]
         
             while ans != 'y' or 'n':
                 # find out if the event is due at a specific time or just a date
