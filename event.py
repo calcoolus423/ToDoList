@@ -13,7 +13,7 @@ def get_datetime_due_date():
 
     # ask the user for the due date and store the data in a list
     month, day, year = [int(_) for _ in input(
-        "What day is the event due? (mm/dd/yyyy)\n").split("/")]
+        "What day is the event due? (mm/dd/yyy)\n").split("/")]
 
     ans = ''
 
@@ -53,7 +53,7 @@ def get_datetime_asgn_date():
             
             # ask the user for the due date and store the data in a list
             month, day, year = [int(_) for _ in input(
-                "When was the event assigned? (mm/dd/yyyy)\n").split("/")]
+                "When was the event assigned? (mm/dd/yyy)\n").split("/")]
         
             while ans != 'y' or 'n':
                 # find out if the event is due at a specific time or just a date
@@ -100,7 +100,6 @@ class Event:
         self.asgn = ''
         self.desc = ''
         self.prereqs = []
-        self.bias_switch = 0
         
         # if the data dictionary is not empty
         if len(data) != 0:
@@ -168,15 +167,6 @@ class Event:
             
         self.priority = self.getPriority()
         
-        # add a bias switch to add randomness as to whether you get to do
-        # your fav events first
-        # 60% chance you get to do the favorite first
-        if int(self.key, 16) % 5 < 3:
-            self.bias_switch = 1
-        # 40% chance otherwise
-        else:
-            self.bias_switch = -1
-        
     def getAsgnDate(self):
         return self.asgn
 
@@ -211,50 +201,23 @@ class Event:
     def getPriority(self):
         """
         priority is defined by
-        - importance (1 - e^{2 - time progress * (2 - ln(time progress))})
-        ------------------------------------------------------------------
-                ln( 1 + ( e^{time until due} / (e^{-bias} + 1) ) )
+                       - importance (1 - progress)
+            -------------------------------------------------
+            ln( 1 + ( e^{time until due} / (e^{-bias} + 1) ) )
         importance is negated to create a max sort
         """
-        # if the event is 100% complete
-        if self.progress >= 1:
-            self.progress = 1
-            return -0.0
+        now = datetime.datetime.now()
+        
+        denominator = getDiffInHours(self.due, now)
+        denominator = exp(denominator)
+        denominator /= (exp(-1 * self.bias) + 1)
+        denominator += 1
+        denominator = log(denominator)
+
+        if denominator == 0:
+            return -inf
         else:
-            # initialize an adjusted progress variable
-            adj_prog = 0
-            
-            # initialize that now is right now
-            now = datetime.datetime.now()
-            
-            # get the percentage of time passed
-            timeToComp = getDiffInHours(self.due, self.asgn)
-            timeWorked = getDiffInHours(now, self.asgn)
-            timeProg = timeWorked / timeToComp
-            
-            m = min(1, timeProg)
-            
-            if self.progress == 0:
-                adj_prog = 0
-            elif self.progress < m:
-                adj_prog = 2 - log(m)
-                adj_prog *= timeProg
-                adj_prog /= -self.progress
-                adj_prog += 2
-                adj_prog = exp(adj_prog)
-            else:
-                adj_prog = self.progress
-            
-            denominator = getDiffInHours(self.due, now)
-            denominator = exp(denominator)
-            denominator /= (exp(self.bias_switch * self.bias) + 1)
-            denominator += 1
-            denominator = log(denominator)
-    
-            if denominator == 0:
-                return -inf
-            else:
-                return -1 * (1 - adj_prog) * self.importance / denominator
+            return -1 * (1 - self.progress) * self.importance / denominator
     
     # get the progress
     def getProgress(self):
@@ -275,11 +238,6 @@ class Event:
     def setImp(self, imp):
         self.importance = int(imp)
         
-    def setKey(self):
-        self.key = hex(hash(self.name + str(self.due)\
-                            + str(self.asgn))\
-                            & 0xfffffffffffffffff)[2:]
-
     def setName(self, title):
         self.name = title
     
@@ -391,8 +349,8 @@ class Event:
             msg += '\n' + self.description
         
         # add time progress
-        msg += f'\n{"Assigned:":<10}' + str(self.asgn)[:-3]
-        msg += f'\n{"Due:":<10}' + str(self.due)[:-3]
+        msg += f'\n{"Assigned:":<10}' + str(self.asgn)
+        msg += f'\n{"Due:":<10}' + str(self.due)
         
         # draw the clock bar
         if timeProg > 1:
@@ -431,5 +389,6 @@ class Event:
         msg += '\tBias: ' + str(self.bias)
         # add priority
         msg += '\nPriority: ' + str(round(-self.getPriority(), 5))
+        msg += '\n'
         
         return msg

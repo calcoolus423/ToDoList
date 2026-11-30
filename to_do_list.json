@@ -1,57 +1,132 @@
 {
     "to_do_list": [
         {
-            "name": "Stream Grading",
-            "description": "Grade stream lab and quiz",
+            "name": "GIS Class Product",
+            "description": "Do the Class Product you missed on 11/17",
             "due_date": {
-                "day": 22,
+                "day": 19,
                 "month": 11,
                 "year": 2026,
                 "hour": 23,
                 "minute": 59
             },
             "asgn_date": {
-                "day": 12,
+                "day": 17,
                 "month": 11,
                 "year": 2026,
-                "hour": 16,
-                "minute": 59
+                "hour": 8,
+                "minute": 30
             },
             "importance": 1,
-            "bias": 1,
+            "bias": 2,
             "prereqs": [],
             "progress": 0,
-            "key": "b262bd9f2fe3b37"
+            "key": "f87c1a567b88a6e55"
         },
         {
-            "name": "Earthquake Grading",
-            "description": "Grade the earthquakes lab and send out the quiz",
+            "name": "Corti Paper",
+            "description": "Bitch, finish this paper!!\nRead this paper for meetings with Emishaw",
             "due_date": {
-                "day": 29,
-                "month": 11,
-                "year": 2026,
-                "hour": 23,
-                "minute": 59
-            },
-            "asgn_date": {
                 "day": 19,
                 "month": 11,
                 "year": 2026,
                 "hour": 16,
                 "minute": 59
             },
-            "importance": 1,
+            "asgn_date": {
+                "day": 23,
+                "month": 10,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
             "bias": 1,
             "prereqs": [],
+            "progress": 0.94,
+            "key": "2be1b41e26a1c6b0"
+        },
+        {
+            "name": "Maestrelli Paper",
+            "description": "Read for meeting with Dr. Emishaw\nCaldera collapse and tectonics along the Main Ethiopian Rift",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 2,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
             "progress": 0,
-            "key": "fc14f2adee37a8c91"
+            "key": "347b4cd9af55f482"
+        },
+        {
+            "name": "Acocella Paper",
+            "description": "Read for meeting with Dr. Emishaw\nUnderstanding caldera structure and development\nSit down with a cup of coffee and think like a mathematician",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 2,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
+            "progress": 0,
+            "key": "78842f586c0db780"
+        },
+        {
+            "name": "Acocella et al. Paper",
+            "description": "Read for meeting with Dr. Emishaw\nElliptic calderas in the Ethiopian Rift\nSit down with a cup of coffee and think like a mathematician",
+            "due_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 13,
+                "month": 11,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 2,
+            "bias": 3,
+            "prereqs": [
+                "2be1b41e26a1c6b0"
+            ],
+            "progress": 0,
+            "key": "7352df302cbcd09f"
         },
         {
             "name": "Thesis Proposal",
-            "description": "Write your thesis proposal to submit it before the final week",
+            "description": "Finish writing your thesis proposal to submit it in the final week",
             "due_date": {
-                "day": 4,
-                "month": 12,
+                "day": 27,
+                "month": 11,
                 "year": 2026,
                 "hour": 16,
                 "minute": 59
@@ -66,12 +141,36 @@
             "importance": 3,
             "bias": 2,
             "prereqs": [
-                "f9bd1f22e93bba64b",
-                "fc25b1d56438fbc06",
-                "48f67d41aa276fcd"
+                "2be1b41e26a1c6b0",
+                "347b4cd9af55f482",
+                "78842f586c0db780",
+                "7352df302cbcd09f"
             ],
-            "progress": 0.21375,
-            "key": "fcf94850e22f94133"
+            "progress": 0,
+            "key": "f9312191f6882503e"
+        },
+        {
+            "name": "GIS Assignment",
+            "description": "Finish Assignment 14.\\nWait for the temperature data to be emailed to you.",
+            "due_date": {
+                "day": 25,
+                "month": 11,
+                "year": 2026,
+                "hour": 23,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 19,
+                "month": 11,
+                "year": 2026,
+                "hour": 8,
+                "minute": 30
+            },
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0,
+            "key": "ff434ecb3e383f6bf"
         },
         {
             "name": "Anthropocene Paper",
@@ -94,7 +193,7 @@
             "bias": 1,
             "prereqs": [],
             "progress": 0.025,
-            "key": "faa60eaf127e9f998"
+            "key": "ffd4a5495c0b5268f"
         },
         {
             "name": "Sed/Strat Lab",
@@ -110,60 +209,37 @@
                 "day": 18,
                 "month": 11,
                 "year": 2026,
-                "hour": 13,
-                "minute": 0
+                "hour": 16,
+                "minute": 19
             },
             "importance": 2,
             "bias": 1,
             "prereqs": [],
-            "progress": 0.52941176470588,
-            "key": "fe93005b4d29a6e08"
+            "progress": 0.22222222,
+            "key": "fb7a4a11285ab96d0"
         },
         {
-            "name": "Structure Grading",
-            "description": "Grade structure lab and quiz",
+            "name": "FAFSA",
+            "description": "Do your fucking FAFSA",
             "due_date": {
-                "day": 15,
-                "month": 11,
-                "year": 2026,
-                "hour": 23,
-                "minute": 59
-            },
-            "asgn_date": {
-                "day": 5,
+                "day": 20,
                 "month": 11,
                 "year": 2026,
                 "hour": 16,
                 "minute": 59
             },
-            "importance": 1,
-            "bias": 1,
-            "prereqs": [],
-            "progress": 1,
-            "key": "4347e91f446c738"
-        },
-        {
-            "name": "GIS Assignment",
-            "description": "Finish Assignment 14",
-            "due_date": {
-                "day": 25,
-                "month": 11,
+            "asgn_date": {
+                "day": 20,
+                "month": 10,
                 "year": 2026,
-                "hour": 23,
+                "hour": 16,
                 "minute": 59
             },
-            "asgn_date": {
-                "day": 19,
-                "month": 11,
-                "year": 2026,
-                "hour": 8,
-                "minute": 30
-            },
-            "importance": 2,
+            "importance": 3,
             "bias": 1,
             "prereqs": [],
-            "progress": 1,
-            "key": "3e2043f2c44ca691"
+            "progress": 0.9999,
+            "key": "766564154c837ef1"
         }
     ]
 }
