@@ -3,7 +3,7 @@
 Have you ever looked at your To-Do List and gotten stuck trying to figure out where to start? This program takes care of that.
 ## Usage
 To use the To Do List, download and unzip the project, then navigate to the folder from the command line. Create a virtual environment using the yml file provided. Once the environment is activate, type 'python main.py' to run the To Do List. Type 'quit' at any time to exit the program and type help to get a list of commands.
-###Valid Commands
+### Valid Commands
 add - add a new task to the To-Do List
 complete/finish - complete a task from the To-Do List
 help - print the valid commands
