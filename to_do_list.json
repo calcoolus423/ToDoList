@@ -21,7 +21,7 @@
             "bias": 1,
             "prereqs": [],
             "progress": 0,
-            "key": "b262bd9f2fe3b37"
+            "key": "fa680c5a029c004b2"
         },
         {
             "name": "Earthquake Grading",
@@ -44,34 +44,53 @@
             "bias": 1,
             "prereqs": [],
             "progress": 0,
-            "key": "fc14f2adee37a8c91"
+            "key": "6ad69f8d5eb67d91"
         },
         {
-            "name": "Thesis Proposal",
-            "description": "Write your thesis proposal to submit it before the final week",
+            "name": "GIS Assignment",
+            "description": "Do Assignment 13",
             "due_date": {
-                "day": 4,
+                "day": 2,
                 "month": 12,
                 "year": 2026,
-                "hour": 16,
+                "hour": 23,
                 "minute": 59
             },
             "asgn_date": {
-                "day": 16,
+                "day": 19,
                 "month": 11,
                 "year": 2026,
-                "hour": 12,
-                "minute": 31
+                "hour": 8,
+                "minute": 30
             },
-            "importance": 3,
-            "bias": 2,
-            "prereqs": [
-                "f9bd1f22e93bba64b",
-                "fc25b1d56438fbc06",
-                "48f67d41aa276fcd"
-            ],
-            "progress": 0.21375,
-            "key": "fcf94850e22f94133"
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0,
+            "key": "fc0387b16e290f6eb"
+        },
+        {
+            "name": "Sed/Strat Lab",
+            "description": "Draw the structures",
+            "due_date": {
+                "day": 2,
+                "month": 12,
+                "year": 2026,
+                "hour": 14,
+                "minute": 50
+            },
+            "asgn_date": {
+                "day": 18,
+                "month": 11,
+                "year": 2026,
+                "hour": 13,
+                "minute": 0
+            },
+            "importance": 2,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0.764705882352941,
+            "key": "fa6b172c0a24e60e1"
         },
         {
             "name": "Anthropocene Paper",
@@ -94,57 +113,61 @@
             "bias": 1,
             "prereqs": [],
             "progress": 0.025,
-            "key": "faa60eaf127e9f998"
+            "key": "72db729fa592c76d"
         },
         {
-            "name": "Sed/Strat Lab",
-            "description": "Draw the structures",
+            "name": "Sed/Strat Grad Credit",
+            "description": "Do the extra assignment to get grad credit for Sed/Strat",
             "due_date": {
-                "day": 2,
+                "day": 10,
                 "month": 12,
-                "year": 2026,
-                "hour": 14,
-                "minute": 50
-            },
-            "asgn_date": {
-                "day": 18,
-                "month": 11,
-                "year": 2026,
-                "hour": 13,
-                "minute": 0
-            },
-            "importance": 2,
-            "bias": 1,
-            "prereqs": [],
-            "progress": 0.52941176470588,
-            "key": "fe93005b4d29a6e08"
-        },
-        {
-            "name": "Structure Grading",
-            "description": "Grade structure lab and quiz",
-            "due_date": {
-                "day": 15,
-                "month": 11,
                 "year": 2026,
                 "hour": 23,
                 "minute": 59
             },
             "asgn_date": {
-                "day": 5,
-                "month": 11,
+                "day": 1,
+                "month": 12,
+                "year": 2026,
+                "hour": 12,
+                "minute": 25
+            },
+            "importance": 3,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0,
+            "key": "fa73a90adfc71985b"
+        },
+        {
+            "name": "Thesis Proposal",
+            "description": "Write your thesis proposal to submit it before the final week",
+            "due_date": {
+                "day": 18,
+                "month": 12,
                 "year": 2026,
                 "hour": 16,
                 "minute": 59
             },
-            "importance": 1,
-            "bias": 1,
-            "prereqs": [],
-            "progress": 1,
-            "key": "4347e91f446c738"
+            "asgn_date": {
+                "day": 16,
+                "month": 11,
+                "year": 2026,
+                "hour": 12,
+                "minute": 31
+            },
+            "importance": 2,
+            "bias": 2,
+            "prereqs": [
+                "f9bd1f22e93bba64b",
+                "fc25b1d56438fbc06",
+                "48f67d41aa276fcd"
+            ],
+            "progress": 0.425,
+            "key": "f9849e08e9695d93f"
         },
         {
             "name": "GIS Assignment",
-            "description": "Finish Assignment 14",
+            "description": "Finish Assignment 12",
             "due_date": {
                 "day": 25,
                 "month": 11,
@@ -163,7 +186,30 @@
             "bias": 1,
             "prereqs": [],
             "progress": 1,
-            "key": "3e2043f2c44ca691"
+            "key": "ffe13757b4f270a6b"
+        },
+        {
+            "name": "Sed/Strat Exam",
+            "description": "",
+            "due_date": {
+                "day": 7,
+                "month": 12,
+                "year": 2026,
+                "hour": 23,
+                "minute": 59
+            },
+            "asgn_date": {
+                "day": 4,
+                "month": 12,
+                "year": 2026,
+                "hour": 16,
+                "minute": 59
+            },
+            "importance": 3,
+            "bias": 1,
+            "prereqs": [],
+            "progress": 0,
+            "key": "fd9d26a851c81559e"
         }
     ]
 }

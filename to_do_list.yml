@@ -3,9 +3,9 @@ name: to_do_list
 dependencies:
   - python=3.12
   - pip>=19.0
-  - decorator
-  - termcolor
   - spyder
   - requests
   - pip:
       - datetime  # (datetime is built-in, but some distros use an extra package)
+      - decorator
+      - termcolor

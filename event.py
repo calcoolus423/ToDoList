@@ -209,6 +209,9 @@ class Event:
         return self.name
     
     def getPriority(self):
+        # initialize that now is right now
+        now = datetime.datetime.now()
+
         """
         priority is defined by
         - importance (1 - e^{2 - time progress * (2 - ln(time progress))})
@@ -220,13 +223,12 @@ class Event:
         if self.progress >= 1:
             self.progress = 1
             return -0.0
+        elif now < self.asgn:
+            return -0.0
         else:
             # initialize an adjusted progress variable
             adj_prog = 0
-            
-            # initialize that now is right now
-            now = datetime.datetime.now()
-            
+                        
             # get the percentage of time passed
             timeToComp = getDiffInHours(self.due, self.asgn)
             timeWorked = getDiffInHours(now, self.asgn)

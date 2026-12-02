@@ -26,6 +26,13 @@ class ToDoList:
         self.publish()
         
     def add(self, event=None):
+        self.add_auto(event)
+        
+        # sort the to do list
+        self.sort()
+        
+    # add an event to the list, then sort the list
+    def add_auto(self, event=None):
         # if there is no event
         if event is None:
             # create a new event to add
@@ -33,47 +40,17 @@ class ToDoList:
         # add the event to the to do list
         self.tdl.append(event)
         
-        # sort the to do list
-        self.sort()
+    def clear(self):
+        # get confirmation
         
-    # add an event to the list, then sort the list
-    def add_auto(self, event=None):
-        if event is None:
-            event = Event()
-        self.tdl.append(event)
         
-    def complete(self, name):
-        # initialize an answer string
-        ans = ''
+        """
+        DO NOT PUBLISH ANY OF THIS, THE USER SHOULD DO THAT THEMSELVES
+        """
         
-        # get the list of matches
-        matches = [event for event in self.tdl if event.name == name]
-        if not matches:
-            print("No matches")
-            return
+    def complete(self, name=''):
         
-        # display the matches
-        for i, event in enumerate(matches, 1):
-            print(i, event)
-        
-        # select an event
-        if len(matches) == 1:
-            ans = input("Complete this task? (y/n) ").lower()
-            if ans != 'y':
-                return
-            event = matches[0]
-        else:
-            while ans == '' or ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Which event should be completed?"+\
-                            " (c to cancel) ").lower()
-        
-                if ans == 'c' or not ans.isdigit():
-                    return
-        
-                if not 1 <= int(ans) <= len(matches):
-                    print("Invalid input")
-    
-            event = matches[int(ans) - 1]
+        event = self._findEvent(name)
             
         # remove the event from the to do list
         self.tdl.remove(event)
@@ -122,6 +99,10 @@ class ToDoList:
     def read(self):
         self.load()
         self.top3()
+    
+    # print the whole to do list to the terminal
+    def show(self):
+        print(self)
     
     """
     Written by ChatGPT
@@ -204,8 +185,10 @@ class ToDoList:
             num = len(self.tdl)
         
         for i in range(num):
-            print(f"{i+1}.", self.tdl[i])
-            print()
+            if i != num - 1:
+                print(f"{i+1}. {self.tdl[i]}\n")
+            else:
+                print(f"{i+1}. {self.tdl[i]}")
         
     # print the top three items on the to do list to the terminal
     def top3(self):
@@ -217,36 +200,7 @@ class ToDoList:
         self.top3()
     
     def updateAD(self, name=""):
-        ans = ''
-        
-        # if the og_name is empty, fill it in
-        if name == '':
-            name = input("Which event do you want to update: ")
-        
-        # find matches for all the events with that name
-        matches = [event for event in self.tdl if event.name == name]
-        
-        if len(matches) == 0:
-            print("No matches found")
-            return
-        
-        # if there is only one match
-        elif len(matches) == 1:
-            event = matches[0]
-        
-        # else there's more than one match
-        else:
-            while ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Which event should be udpated?"+\
-                            " (c to cancel) ").lower()
-        
-                if ans == 'c' or not ans.isdigit():
-                    return
-        
-                if not 1 <= int(ans) <= len(matches):
-                    print("Invalid input")
-                else:
-                    event = matches[int(ans) - 1]
+        event = self._findEvent(name)
                    
         old_key = event.key
                     
@@ -263,37 +217,8 @@ class ToDoList:
         self.update()
         
     def updateDD(self, name=""):
-        ans = ''
+        event = self._findEvent(name)
         
-        # if the og_name is empty, fill it in
-        if name == '':
-            name = input("Which event do you want to update: ")
-        
-        # find matches for all the events with that name
-        matches = [event for event in self.tdl if event.name == name]
-        
-        if len(matches) == 0:
-            print("No matches found")
-            return
-        
-        # if there is only one match
-        elif len(matches) == 1:
-            event = matches[0]
-        
-        # else there's more than one match
-        else:
-            while ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Which event should be udpated?"+\
-                            " (c to cancel) ").lower()
-        
-                if ans == 'c' or not ans.isdigit():
-                    return
-        
-                if not 1 <= int(ans) <= len(matches):
-                    print("Invalid input")
-                else:
-                    event = matches[int(ans) - 1]
-                   
         old_key = event.key
                     
         event.setDueDate()
@@ -308,38 +233,24 @@ class ToDoList:
                 
         self.update()
     
-    def updateName(self, og_name=""): 
+    def updateImportance(self, name=''):
+        event = self._findEvent(name)
+        
         ans = ''
-        
-        # if the og_name is empty, fill it in
-        if og_name == '':
-            og_name = input("Which event do you want to update: ")
-        
-        # find matches for all the events with that name
-        matches = [event for event in self.tdl if event.name == og_name]
-        
-        if len(matches) == 0:
-            print("No matches found")
-            return
-        # if there is only one match
-        elif len(matches) == 1:
-            event = matches[0]
+        while ans == '':
+            ans = input("What's the updated importance? ")
             
-        # else there's more than one match
-        else:
-            while ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Which event should be completed?"+\
-                            " (c to cancel) ").lower()
+            if not 1 <= int(ans) <= 3:
+                print("Invalid entry")
+                ans = ''
+            else:
+                imp = int(ans)
         
-                if ans == 'c' or not ans.isdigit():
-                    return
+        event.setImp(imp)
+        self.update()
         
-                if not 1 <= int(ans) <= len(matches):
-                    print("Invalid input")
-                else:
-                    event = matches[int(ans) - 1]
-                    
-            event = matches[int(ans) - 1]
+    def updateName(self, og_name=""): 
+        event = self._findEvent(og_name)
         
         new_name = input("Enter the new name for this event: ")
         old_key = event.key
@@ -356,12 +267,28 @@ class ToDoList:
                 
         self.update()
         
-    def updateProgress(self, name="", progress=None):
+    def updateProgress(self, name=""):
+        event = self._findEvent(name)
+        
+        ans = ''
+        while ans == '':
+            ans = input("What's the updated progress? ")
+            
+            if not 0 <= float(ans) <= 1:
+                print("Invalid entry")
+                ans = ''
+            else:
+                progress = float(ans)
+        
+        event.setProgress(progress)
+        self.update()
+    
+    def _findEvent(self, name=''):
         ans = ''
         
         # if the og_name is empty, fill it in
         if name == '':
-            name = input("Which event do you want to update: ")
+            name = input("Which event do you want to choose: ")
         
         # find matches for all the events with that name
         matches = [event for event in self.tdl if event.name == name]
@@ -378,7 +305,7 @@ class ToDoList:
         # else there's more than one match
         else:
             while ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Which event's progress should be updated?"+\
+                ans = input("Choose an event?"+\
                             " (c to cancel) ").lower()
         
                 if ans == 'c' or not ans.isdigit():
@@ -388,24 +315,8 @@ class ToDoList:
                     print("Invalid input")
                 else:
                     event = matches[int(ans) - 1]
-                
-        ans = ''
-        if progress == None:
-            while ans == '':
-                ans = input("What's the updated progress? ")
-                
-                if not 0 <= float(ans) <= 1:
-                    print("Invalid entry")
-                    ans = ''
-                else:
-                    progress = float(ans)
-            
-        event.setProgress(progress)
-        self.update()
-    
-    # print the whole to do list to the terminal
-    def show(self):
-        print(self)
+        
+        return event
     
     def __str__(self):
         msg = ''
