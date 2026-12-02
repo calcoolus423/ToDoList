@@ -8,7 +8,7 @@ To use the To Do List, download and unzip the project, then navigate to the fold
 - complete/finish - complete a task from the To-Do List
 - help - print the valid commands
 - ls/show - print the whole To-Do List
-- publish - save all of your changes to the json file storing all the To-Do List's data
+- publish - save all changes
 - quit - quit the program
 - top - print the top task of the To-Do List, can be followed by a number to print the top n tasks
 - update - publish, sort, and print the top 3 items on the To-Do List
