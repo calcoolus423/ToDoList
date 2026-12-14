@@ -60,6 +60,8 @@ class ToDoList:
             if event.key in other.prereqs:
                 # remove the event key from their prereqs
                 other.prereqs.remove(event.key)
+                
+        print("\nCompleted!")
         
     def getEventFromKey(self, inputKey):
         keys = [i.key for i in self.tdl]
@@ -216,6 +218,21 @@ class ToDoList:
                 
         self.update()
         
+    def updateBias(self, name=''):
+        event = self._findEvent(name)
+        
+        ans = ''
+        while ans == '':
+            ans = input("What's the updated bias? ")
+            
+            if not 1 <= int(ans) <= 3:
+                print("Invalid entry")
+                ans = ''
+            else:
+                bias = int(ans)
+                
+        event.setBias(bias)
+    
     def updateDD(self, name=""):
         event = self._findEvent(name)
         
@@ -293,6 +310,9 @@ class ToDoList:
         # find matches for all the events with that name
         matches = [event for event in self.tdl if event.name == name]
         
+        for m in matches:
+            print(m)
+        
         if len(matches) == 0:
             print("No matches found")
             return
@@ -304,17 +324,23 @@ class ToDoList:
                     
         # else there's more than one match
         else:
-            while ans != 'c' and not 1 <= int(ans) <= len(matches):
-                ans = input("Choose an event?"+\
-                            " (c to cancel) ").lower()
+            while ans != 'c':
+                count = 0
+                for e in matches:
+                    count += 1
+                    print(f'{count}.', e)
+                ans = input("Choose an event"+\
+                            " (c to cancel): ").lower()
         
                 if ans == 'c' or not ans.isdigit():
                     return
         
                 if not 1 <= int(ans) <= len(matches):
                     print("Invalid input")
+                    return
                 else:
                     event = matches[int(ans) - 1]
+                    break
         
         return event
     

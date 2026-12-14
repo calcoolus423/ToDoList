@@ -33,10 +33,11 @@ class Shell:
             'update': {
                 'default': (self.tdl.update, []),
                 'ad': (self.tdl.updateAD, [str]),
+                'bias': (self.tdl.updateBias, [str]),
                 'dd': (self.tdl.updateDD, [str]),
                 'imp': (self.tdl.updateImportance, [str]),
                 'name': (self.tdl.updateName, [str]),
-                'pr': (self.tdl.updateProgress, [str, float])
+                'pr': (self.tdl.updateProgress, [str])
                 }
             }
         
@@ -56,10 +57,11 @@ class Shell:
 
         commands = self._parseCommand(user_cmd)
 
-        # unpack the function and argument types
-        func, types = commands
         
         try:
+            # unpack the function and argument types
+            func, types = commands
+
             # determine the number of required arguments
             signature = inspect.signature(func)
             required = sum(
@@ -80,6 +82,7 @@ class Shell:
         
         except (AttributeError, ValueError, TypeError):
             print("Invalid arguments")
+            return
     
     def isRunning(self):
         return self.running
